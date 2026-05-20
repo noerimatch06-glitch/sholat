@@ -11,7 +11,9 @@ export default function LoginForm() {
 
   const router = useRouter();
 
-  const handleLogin = async () => {
+  const handleLogin = async (e) => {
+    e.preventDefault();
+
     if (!username || !password) {
       alert("username & password wajib diisi");
       return;
@@ -36,7 +38,7 @@ export default function LoginForm() {
       </div>
       {/* RIGHT */}
       <div className="w-full md:w-1/2 bg-white flex items-center justify-center">
-        <div className="w-full max-w-md p-8">
+        <form onSubmit={handleLogin} className="w-full max-w-md p-8">
           <h1 className="text-3xl font-bold mb-4 text-slate-800">
             Welcome to B2B Viktorindo
           </h1>
@@ -75,7 +77,7 @@ export default function LoginForm() {
 
           {/* Button Login */}
           <button
-            onClick={handleLogin}
+            type="submit"
             disabled={loading}
             className="w-full bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-lg transition disabled:bg-slate-400"
           >
@@ -92,7 +94,7 @@ export default function LoginForm() {
               Forgot Password?
             </button>
           </div>
-        </div>
+        </form>
       </div>
     </div>
   );
